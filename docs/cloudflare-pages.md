@@ -14,7 +14,7 @@ Run all three local dev servers together with `npm run start:all`.
 
 ## GitHub Actions Deployment
 
-[.github/workflows/deploy-pages.yaml](../.github/workflows/deploy-pages.yaml) runs on pushes to `main` (and manual `workflow_dispatch`) using `dorny/paths-filter@v3` so only changed sites deploy:
+[.github/workflows/deploy-pages.yaml](../.github/workflows/deploy-pages.yaml) runs on pushes to `master` (and manual `workflow_dispatch`) using `dorny/paths-filter@v3` so only changed sites deploy:
 
 - `public/**` → `deploy-www` (`pages deploy public --project-name=bradoyler --branch=main`)
 - `sites/elect/**` → `deploy-elect` (`pages deploy sites/elect --project-name=electbradoylerv2 --branch=main`)
@@ -22,12 +22,12 @@ Run all three local dev servers together with `npm run start:all`.
 
 > Note: `public/` is built locally via `npm run build` and committed; CI deploys `public/` directly without running Eleventy.
 
-### Required GitHub Secrets
+### Required GitHub Secret & Variable
 
 Set under **Settings → Secrets and variables → Actions**:
 
-- `CLOUDFLARE_API_TOKEN` (API token with **Cloudflare Pages: Edit** permission)
-- `CLOUDFLARE_ACCOUNT_ID`
+- **Secret:** `CLOUDFLARE_API_TOKEN` (API token with **Cloudflare Pages: Edit** permission)
+- **Variable:** `CLOUDFLARE_ACCOUNT_ID`
 
 ### Manual Deploy (CLI)
 
