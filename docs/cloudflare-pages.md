@@ -22,12 +22,12 @@ Run all three local dev servers together with `npm run start:all`.
 
 > Note: `public/` is built locally via `npm run build` and committed; CI deploys `public/` directly without running Eleventy.
 
-### Required GitHub Secret & Variable
+### Required GitHub Secrets
 
 Set under **Settings → Secrets and variables → Actions**:
 
-- **Secret:** `CLOUDFLARE_API_TOKEN` (API token with **Cloudflare Pages: Edit** permission)
-- **Variable:** `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN` (API token with **Cloudflare Pages: Edit** permission)
+- `CLOUDFLARE_ACCOUNT_ID`
 
 ### Manual Deploy (CLI)
 
